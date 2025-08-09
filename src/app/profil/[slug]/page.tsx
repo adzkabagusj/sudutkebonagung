@@ -30,22 +30,26 @@ export async function generateMetadata({
 }
 
 const createSafeImageUrl = (imageObject: any) => {
-  // Return a placeholder if the image object or its URL is missing
-
-  if (!imageObject || !imageObject.url) return "/placeholder.png";
+  // Jika tidak ada objek gambar atau URL, gunakan URL placeholder dari internet
+  if (!imageObject || !imageObject.url) {
+    return "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png";
+  }
 
   // Safely get the best available image format
-
   let imagePath =
     imageObject.formats?.medium?.url ??
     imageObject.formats?.small?.url ??
     imageObject.url;
 
   // Return the absolute URL directly if it's already one
-
   if (imagePath.startsWith("http")) {
     return imagePath;
   }
+
+  // Construct the full URL from the relative path
+  return `${
+    process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337"
+  }${imagePath}`;
 };
 
 export default async function ProfilDesaPage({
@@ -57,7 +61,15 @@ export default async function ProfilDesaPage({
 
   const response = await fetcher(`/api/profil-desas`, {
     filters: { nama_desa: { $eq: desaNama } },
-    populate: "*",
+    populate: {
+      galeri: true,
+      foto_struktur_pemerintahan: true,
+      daftar_perangkat: {
+        populate: {
+          foto: true,
+        },
+      },
+    },
   });
 
   if (!response.data || response.data.length === 0) {
@@ -119,6 +131,38 @@ export default async function ProfilDesaPage({
                 fill
                 className="object-contain" // object-contain is great for official charts
               />
+            </div>
+          </section>
+        )}
+
+        {profil.daftar_perangkat && profil.daftar_perangkat.length > 0 && (
+          <section className="my-16 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-grey-800 mb-8 text-center">
+              Daftar Perangkat Desa
+            </h2>
+            <div className="space-y-8">
+              {profil.daftar_perangkat.map((perangkat) => (
+                <div
+                  key={perangkat.id}
+                  className="flex flex-col sm:flex-row items-center bg-surface p-6 rounded-xl shadow-md gap-6">
+                  <div className="relative w-32 h-40 sm:w-44 sm:h-56 rounded-lg overflow-hidden flex-shrink-0">
+                    <Image
+                      src={createSafeImageUrl(perangkat.foto)}
+                      alt={`Foto ${perangkat.nama}`}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="text-center sm:text-left">
+                    <h3 className="text-3xl font-bold text-text_primary">
+                      {perangkat.nama}
+                    </h3>
+                    <p className="text-primary text-xl font-semibold mt-1">
+                      {perangkat.jabatan}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
         )}

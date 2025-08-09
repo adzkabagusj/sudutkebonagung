@@ -88,4 +88,12 @@ export interface ProfilDesa {
   sejarah_desa: any;
   galeri: SimpleStrapiMedia[];
   foto_struktur_pemerintahan: SimpleStrapiMedia;
+  daftar_perangkat: PerangkatDesaItem[];
+}
+
+export interface PerangkatDesaItem {
+  id: number;
+  nama: string;
+  jabatan: string;
+  foto: SimpleStrapiMedia;
 }

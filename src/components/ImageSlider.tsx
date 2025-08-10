@@ -51,6 +51,7 @@ export default function ImageSlider({ images, altText }: ImageSliderProps) {
 
   const currentImage = images[currentIndex];
   let imageUrl =
+    currentImage.formats.large?.url ??
     currentImage.formats.medium?.url ??
     currentImage.formats.small?.url ??
     currentImage.url;

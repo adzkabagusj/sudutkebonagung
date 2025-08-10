@@ -60,7 +60,12 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
   const strapiUrl =
     process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
-  let imageUrl = article.gambar_utama.formats.small.url;
+  let imageUrl =
+    article.gambar_utama.formats.large?.url ??
+    article.gambar_utama.formats.medium?.url ??
+    article.gambar_utama.formats.small?.url ??
+    article.gambar_utama.url;
+
   if (!imageUrl.startsWith("http")) {
     imageUrl = `${strapiUrl}${imageUrl}`;
   }

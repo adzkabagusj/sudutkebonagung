@@ -19,6 +19,7 @@ export default function FeaturedArticleCard({ article }: { article: Article }) {
   const strapiUrl =
     process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
   const imagePath =
+    article.gambar_utama.formats.large?.url ??
     article.gambar_utama.formats.medium?.url ??
     article.gambar_utama.formats.small?.url ??
     article.gambar_utama.url;

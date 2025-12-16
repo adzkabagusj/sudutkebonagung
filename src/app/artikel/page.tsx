@@ -3,6 +3,8 @@ import ArticleList from "@/components/ArticleList"; // Impor komponen interaktif
 import FeaturedArticleCard from "@/components/FeaturedArticleCard"; // Impor kartu highlight
 import type { Metadata } from "next";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Artikel - Desa Plumbungan",
   description:

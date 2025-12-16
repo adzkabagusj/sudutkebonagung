@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import RecommendedArticles from "@/components/RecommendedArticles"; // <-- 1. IMPORT KOMPONEN BARU
 
+export const revalidate = 300;
+
 interface PageProps {
   params: {
     slug: string;
